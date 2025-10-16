@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M I R A | Inicio Sesion</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+  <div class="contenedor-principal">
+    <h1 class="logo">M I R A</h1>
+
+
+    <div class="contedor-login" id="login-container">
+      <h2>Inicia Sesión</h2>
+      <form action="/inicio_sesion" method="POST">
+        <input type="email" id="email" name="email" placeholder="Correo" required>
+        <input type="password" id="password" name="password" placeholder="Contraseña" required>
+        <button type="submit">Entrar</button>
+      </form>
+      <p>¿No tienes cuenta? <a href="registro" class="toggle" onclick="toggleForms()">Regístrate</a></p>
+    </div>
+
+  </div>
+</body>
+</html>

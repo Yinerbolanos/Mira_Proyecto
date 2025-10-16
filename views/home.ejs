@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M I R A | Inicio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/estilos_home.css">
+</head>
+
+<body>
+
+  <!-- 🔝 Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 py-3">
+    <a class="navbar-brand" href="#">M I R A</a>
+    <form class="d-none d-md-flex ms-auto me-4" style="width: 300px;">
+      <input class="form-control form-control-sm bg-secondary text-light border-0" type="search" placeholder="Buscar..." aria-label="Buscar">
+    </form>
+    <div class="d-flex gap-3">
+      <i class="bi bi-house-door-fill fs-4 text-white"></i>
+      <i class="bi bi-plus-square fs-4 text-white"></i>
+      <i class="bi bi-person-circle fs-4 text-white"></i>
+    </div>
+  </nav>
+
+  <!-- 📰 Contenido principal -->
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <!-- Feed principal -->
+      <div class="col-md-7">
+
+        <% if (publicaciones.length === 0) { %>
+          <p class="text-center text-muted mt-5">No hay publicaciones aún.</p>
+        <% } else { %>
+          <% publicaciones.forEach(pub => { %>
+            <div class="card mb-4 shadow-sm">
+              <!-- 🖼 Imagen de la publicación -->
+              <img src="<%= pub.imagen %>" alt="Publicación" class="card-img-top" style="object-fit: cover; height: 300px;">
+
+              <div class="card-body">
+                <!-- 👤 Usuario y fecha -->
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h6 class="fw-bold mb-0">
+                    <%= pub.usuario ? pub.usuario.nombre : 'Usuario desconocido' %>
+                  </h6>
+                  <small class="text-muted"><%= new Date(pub.fecha_publicacion).toLocaleDateString() %></small>
+                </div>
+
+                <!-- Descripción -->
+                  <p class="card-text"><%= pub.usuario %></p>
+                  <p class="card-text"><%= pub.descripcion %></p>
+
+                <!-- ❤️ Iconos -->
+                <div class="d-flex gap-3">
+                  <i class="bi bi-heart fs-5"></i>
+                  <i class="bi bi-chat fs-5"></i>
+                  <i class="bi bi-send fs-5"></i>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+
+      </div>
+
+      <!-- 📍 Sidebar derecha -->
+      <div class="col-md-4 d-none d-md-block">
+        <div class="card p-4 text-center shadow-sm">
+          <img src="<%= usuario && usuario.fotoPerfil ? usuario.fotoPerfil : 'https://i.imgur.com/8Km9tLL.jpg' %>" alt="Perfil" class="rounded-circle mx-auto mb-3" width="90" height="90">
+          <h6 class="fw-bold"><%= usuario ? pub.usuario : 'Invitado' %></h6>
+          <button class="btn btn-outline-dark btn-sm mt-2">Mi perfil</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ✅ Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
